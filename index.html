@@ -144,7 +144,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .hero-card{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center;display:block;width:100%}
 .hero-card:hover{transform:translateY(-6px)}
 .hero-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.hero-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 100%;display:block}
+.hero-card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:var(--op,50% 30%);display:block;filter:sepia(.15)}
 .cap2{display:block;padding:14px 16px 18px}
 .cap2 strong{display:block;font-family:Unbounded,sans-serif;font-size:16px;line-height:1.2;color:#fff}
 .cap2>span{display:block;font-size:13px;color:#cfe9f0;margin-top:6px}
@@ -172,7 +172,7 @@ footer .d{font:700 clamp(64px,12vw,150px)/1 Unbounded,sans-serif;color:var(--gol
 .x:focus-visible,.vbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bio{position:relative;background:var(--bg);color:var(--ink);border-radius:20px;max-width:880px;width:100%;max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:translateY(30px) scale(.96);opacity:0}}
-.bio img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:50% 100%;display:block}
+.bio img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:var(--op,50% 30%);display:block}
 .bio .bt{padding:clamp(22px,3vw,36px)}
 .bio h3{font-size:clamp(22px,3vw,30px)}
 .bio .yrs{color:var(--gold2);font-weight:700;margin:8px 0 16px}
@@ -283,7 +283,7 @@ document.getElementById('sections').innerHTML=S.map((s,i)=>{
   <div class="cap"><strong>${esc(b.t)}</strong><span>${esc(b.a)}</span></div></div>`}).join('');
  if(s.heroes)return `<section class="band sec mem" id="${s.id}"><div class="wrap">
   <div class="rev mhead"><p class="num">Раздел ${i+1} из ${S.length} · Память</p><h2>${esc(s.title)}</h2><p class="t">${esc(s.text)}</p></div>
-  <div class="heroes">${s.heroes.map((h,j)=>`<button class="hero-card" style="--i:${j}" data-h="${j}" aria-label="${esc(h[1])}: открыть биографию"><img src="img/${h[0]}.jpg" alt="" loading="lazy"><span class="cap2"><strong>${esc(h[1])}</strong><span>${esc(h[3])}</span><em>Читать биографию →</em></span></button>`).join('')}</div>
+  <div class="heroes">${s.heroes.map((h,j)=>`<button class="hero-card" style="--i:${j}" data-h="${j}" aria-label="${esc(h[1])}: открыть биографию"><img src="img/${h[0]}.jpg?v=2" alt="" loading="lazy" style="--op:${h[0]==='h-ryskulbekov'?'40% 30%':'50% 30%'}"><span class="cap2"><strong>${esc(h[1])}</strong><span>${esc(h[3])}</span><em>Читать биографию →</em></span></button>`).join('')}</div>
  </div></section>`;
  const fig=s.noImg?(s.id==='s2'?`<figure><img src="img/b-const.jpg" alt="" style="object-fit:contain;background:#12355b"></figure>`:`<figure><img src="img/b-salt.jpg" alt="" style="object-fit:contain;background:#b4141c"></figure>`):`<figure><img src="${s.img}" alt="${esc(s.title)}"></figure>`;
  return `<section class="band sec" id="${s.id}"><div class="wrap">
@@ -315,7 +315,7 @@ const close=ov=>{ov.classList.remove('show');document.body.style.overflow='';if(
 const H=S.find(s=>s.heroes).heroes,bioOv=document.getElementById('bioOv'),bioBox=document.getElementById('bioBox');
 document.querySelectorAll('.hero-card').forEach(c=>c.addEventListener('click',()=>{
  const h=H[+c.dataset.h];
- bioBox.innerHTML=`<button class="x" aria-label="Закрыть">×</button><img src="img/${h[0]}.jpg" alt="${esc(h[1])}"><div class="bt"><h3 id="bioName">${esc(h[1])}</h3><p class="yrs">${esc(h[3])}</p>${h[4].map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(h[2])}</p></div>`;
+ bioBox.innerHTML=`<button class="x" aria-label="Закрыть">×</button><img src="img/${h[0]}.jpg?v=2" alt="${esc(h[1])}" style="--op:${h[0]==='h-ryskulbekov'?'40% 30%':'50% 30%'}"><div class="bt"><h3 id="bioName">${esc(h[1])}</h3><p class="yrs">${esc(h[3])}</p>${h[4].map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">${esc(h[2])}</p></div>`;
  bioBox.querySelector('.x').addEventListener('click',()=>close(bioOv));
  open(bioOv);bioBox.scrollTop=0;
 }));
